@@ -1,13 +1,6 @@
 name: 'ghcr'
 
-on:
-  push:
-    branches:
-      - "master"
-      - "stable"
-    tags:
-      - 'v*'
-
+on: push
 env:
   REGISTRY: ghcr.io
   IMAGE_NAME: ${{ github.repository }}
@@ -15,7 +8,7 @@ env:
 jobs:
   build:
     name: Build
-    runs-on: ubuntu-latest
+    runs-on: puzl-ubuntu-latest
     steps:
       - name: Checkout Git repository
         uses: actions/checkout@v3
